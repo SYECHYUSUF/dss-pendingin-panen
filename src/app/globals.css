@@ -4,9 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   CSS Custom Properties — Design Tokens
-   ============================================================ */
 :root {
   --sidebar-width: 260px;
   --header-height: 64px;
@@ -36,9 +33,6 @@
   --rank-gold: #f59e0b;          /* amber-500 */
 }
 
-/* ============================================================
-   Base Reset & Global Styles
-   ============================================================ */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -71,9 +65,6 @@ body::before {
   z-index: 0;
 }
 
-/* ============================================================
-   Scrollbar Styling
-   ============================================================ */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -89,9 +80,6 @@ body::before {
   background: var(--accent-primary);
 }
 
-/* ============================================================
-   Typography
-   ============================================================ */
 h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.2;
@@ -102,9 +90,6 @@ code, pre, .font-mono {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* ============================================================
-   Layout Components
-   ============================================================ */
 .app-layout {
   display: flex;
   min-height: 100vh;
@@ -487,9 +472,6 @@ code, pre, .font-mono {
   width: 100%;
 }
 
-/* ============================================================
-   Card Component
-   ============================================================ */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -510,9 +492,6 @@ code, pre, .font-mono {
   border-radius: 16px;
 }
 
-/* ============================================================
-   Stat Card
-   ============================================================ */
 .stat-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -545,9 +524,6 @@ code, pre, .font-mono {
   opacity: 1;
 }
 
-/* ============================================================
-   Table Styles
-   ============================================================ */
 .table-container {
   overflow-x: auto;
   border-radius: 12px;
@@ -600,9 +576,6 @@ code, pre, .font-mono {
   color: var(--accent-bright);
 }
 
-/* ============================================================
-   Badge Component
-   ============================================================ */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -639,9 +612,6 @@ code, pre, .font-mono {
   border: 1px solid var(--border-subtle);
 }
 
-/* ============================================================
-   Button Component
-   ============================================================ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -695,9 +665,6 @@ code, pre, .font-mono {
   font-size: 13px;
 }
 
-/* ============================================================
-   Form Input
-   ============================================================ */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -752,9 +719,6 @@ code, pre, .font-mono {
   overflow: hidden;
 }
 
-/* ============================================================
-   Page Header
-   ============================================================ */
 .page-header {
   margin-bottom: 28px;
 }
@@ -773,9 +737,6 @@ code, pre, .font-mono {
   line-height: 1.5;
 }
 
-/* ============================================================
-   Section Header
-   ============================================================ */
 .section-header {
   display: flex;
   align-items: center;
@@ -801,9 +762,6 @@ code, pre, .font-mono {
   flex-shrink: 0;
 }
 
-/* ============================================================
-   Formula Tooltip / Info Box
-   ============================================================ */
 .formula-box {
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
@@ -825,9 +783,6 @@ code, pre, .font-mono {
   margin-bottom: 6px;
 }
 
-/* ============================================================
-   Normalization Cell Highlight
-   ============================================================ */
 .cell-max {
   color: var(--benefit-color) !important;
   font-weight: 700;
@@ -843,9 +798,6 @@ code, pre, .font-mono {
   font-weight: 700;
 }
 
-/* ============================================================
-   Ranking Table
-   ============================================================ */
 .rank-1 td {
   background: rgba(245, 158, 11, 0.05);
 }
@@ -885,9 +837,6 @@ code, pre, .font-mono {
   border: 1px solid var(--border-subtle);
 }
 
-/* ============================================================
-   Loading & Empty States
-   ============================================================ */
 .loading-spinner {
   width: 24px;
   height: 24px;
@@ -913,9 +862,6 @@ code, pre, .font-mono {
   display: block;
 }
 
-/* ============================================================
-   Animations
-   ============================================================ */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -944,9 +890,6 @@ code, pre, .font-mono {
   animation: pulse-glow 2.5s ease-in-out infinite;
 }
 
-/* ============================================================
-   Responsive
-   ============================================================ */
 @media (max-width: 1024px) {
   .mobile-toggle-btn {
     display: flex;
@@ -974,9 +917,6 @@ code, pre, .font-mono {
   }
 }
 
-/* ============================================================
-   Tooltip
-   ============================================================ */
 .tooltip-wrapper {
   position: relative;
   display: inline-flex;
@@ -1018,9 +958,6 @@ code, pre, .font-mono {
   border-top-color: var(--border-default);
 }
 
-/* ============================================================
-   Progress Bar
-   ============================================================ */
 .progress-bar-wrap {
   height: 6px;
   background: var(--bg-surface);
@@ -1035,9 +972,6 @@ code, pre, .font-mono {
   transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ============================================================
-   Modal / Dialog
-   ============================================================ */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1068,18 +1002,12 @@ code, pre, .font-mono {
   margin-bottom: 24px;
 }
 
-/* ============================================================
-   Divider
-   ============================================================ */
 .divider {
   height: 1px;
   background: var(--border-subtle);
   margin: 20px 0;
 }
 
-/* ============================================================
-   Chip / Tag
-   ============================================================ */
 .chip {
   display: inline-flex;
   align-items: center;

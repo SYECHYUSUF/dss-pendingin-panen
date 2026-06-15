@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DSS Pemilihan Sistem Pendingin Hasil Panen
 
-## Getting Started
+Aplikasi web Decision Support System (DSS) untuk membantu pengambilan keputusan dalam memilih teknologi pendingin hasil panen berbasis energi terbarukan. Sistem menggunakan metode **Simple Additive Weighting (SAW)** untuk mengevaluasi dan meranking alternatif berdasarkan kriteria yang telah ditentukan.
 
-First, run the development server:
+Dibangun sebagai tugas Project-Based Learning mata kuliah Decision Support System — Kelompok 18.
+
+---
+
+## Fitur Utama
+
+- Manajemen data kriteria penilaian dengan validasi total bobot (harus = 100%)
+- Manajemen data alternatif teknologi pendingin
+- Input matriks penilaian dengan tampilan grid yang intuitif
+- Kalkulasi SAW secara transparan: Matriks Keputusan → Normalisasi → Nilai Preferensi
+- Hasil perankingan dengan penanda rekomendasi terbaik
+- Tooltip formula per sel di tabel normalisasi
+- Sidebar responsif dengan mode collapse untuk desktop dan drawer untuk mobile
+
+## Tech Stack
+
+| Layer | Teknologi |
+|---|---|
+| Frontend | Next.js 16 (App Router), TypeScript |
+| Styling | Tailwind CSS v4, Custom CSS |
+| Database | Supabase (PostgreSQL) |
+| Icon | Lucide React |
+
+## Struktur Proyek
+
+```
+src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx               # Dashboard
+│   ├── kriteria/page.tsx      # Manajemen kriteria
+│   ├── alternatif/page.tsx    # Manajemen alternatif
+│   ├── penilaian/page.tsx     # Input penilaian
+│   └── perhitungan/page.tsx   # Proses & hasil SAW
+├── components/
+│   └── layout/
+│       ├── Sidebar.tsx
+│       └── MainWrapper.tsx
+├── lib/
+│   ├── supabase/
+│   │   ├── client.ts
+│   │   └── server.ts
+│   └── saw/
+│       └── calculator.ts      # Engine perhitungan SAW
+└── types/
+    └── index.ts
+
+supabase/
+├── schema.sql                 # DDL tabel + RLS
+└── seed.sql                   # Data awal (4 alternatif, 5 kriteria)
+```
+
+## Memulai
+
+### Prasyarat
+
+- Node.js >= 18
+- Akun Supabase (gratis di [supabase.com](https://supabase.com))
+
+### 1. Clone dan install dependensi
+
+```bash
+git clone <repo-url>
+cd aidil
+npm install
+```
+
+### 2. Setup Supabase
+
+Buat project baru di [supabase.com](https://supabase.com), lalu buka **SQL Editor** dan jalankan secara berurutan:
+
+1. `supabase/schema.sql` — membuat tabel dan konfigurasi RLS
+2. `supabase/seed.sql` — mengisi data awal
+
+### 3. Konfigurasi environment
+
+Buat file `.env.local` di root project:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+Nilai keduanya tersedia di: Supabase Dashboard → **Project Settings → API**.
+
+### 4. Jalankan aplikasi
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Alur Penggunaan
 
-## Learn More
+1. **Dashboard** — lihat ringkasan sistem dan navigasi antar modul
+2. **Kriteria** — tambah atau edit kriteria beserta tipe (Cost/Benefit) dan bobot
+3. **Alternatif** — tambah atau edit teknologi pendingin yang akan dievaluasi
+4. **Penilaian** — isi nilai pada setiap sel matriks keputusan
+5. **Perhitungan** — lihat proses SAW secara penuh: Matriks X → Normalisasi R → Nilai V → Ranking
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Metode SAW
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Normalisasi nilai per kriteria:
 
-## Deploy on Vercel
+```
+Benefit : r_ij = x_ij / max(x_j)
+Cost    : r_ij = min(x_j) / x_ij
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Nilai preferensi akhir:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+V_i = Σ (w_j × r_ij)
+```
+
+Alternatif dengan nilai **V** tertinggi menjadi rekomendasi utama.
+
+---
+
+## Data Bawaan (seed.sql)
+
+**Alternatif:**
+
+| Kode | Nama |
+|---|---|
+| A1 | Cold Storage Tenaga Surya |
+| A2 | Pendingin Evaporatif Hemat Energi |
+| A3 | Sistem Pendingin Hybrid Surya-Listrik |
+| A4 | Pendingin Berbasis Baterai Energi Terbarukan |
+
+**Kriteria:**
+
+| Kode | Nama | Tipe | Bobot |
+|---|---|---|---|
+| C1 | Konsumsi Energi | Cost | 25% |
+| C2 | Kapasitas Pendinginan | Benefit | 20% |
+| C3 | Biaya Operasional | Cost | 20% |
+| C4 | Stabilitas Suhu | Benefit | 20% |
+| C5 | Efisiensi Sistem | Benefit | 15% |
+
+---
+
+## Catatan Build (macOS Apple Silicon)
+
+Next.js 16 menggunakan Turbopack secara default, namun native bindings untuk ARM64 belum stabil. Script `dev` dan `build` sudah dikonfigurasi menggunakan Webpack:
+
+```bash
+next dev --webpack
+next build --webpack
+```
+
+Warning `Attempted to load @next/swc-darwin-arm64` yang muncul di terminal tidak mempengaruhi fungsi aplikasi.
